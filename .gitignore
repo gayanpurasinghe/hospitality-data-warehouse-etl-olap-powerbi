@@ -1,0 +1,42 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.lnk
+.vscode/
+.idea/
+
+# Raw Source Datasets (keep large/sensitive source data out of Git)
+*.csv
+*.xlsx
+*.xls
+data/
+data load/
+
+# KNIME Analytics Platform (workspace metadata, locks, logs, temp exports)
+.metadata/
+.knimeLock
+*.log
+knime/*.bak
+
+# Power BI (temporary lock/backup/cache files; keep .pbix and .dax tracked)
+*.pbix.tmp
+*.pbix~
+~$*.pbix
+powerbi/*.bak
+
+# MySQL Dumps, Backups & Local Credential Configs
+*.sql.gz
+*.dump
+*.bak
+.env
+*.cnf
+my.cnf
+
+# Python / Scratch / Logs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.tmp
+*.temp

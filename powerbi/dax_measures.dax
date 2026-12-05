@@ -1,0 +1,60 @@
+-- ============================================================================
+-- Hospitality Data Warehouse (dw_menara) - Power BI DAX Measures
+-- Report: powerbi/pb2.pbix
+-- Model:  Galaxy Schema (3 Fact Tables, 6 Dimension Tables)
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. F&B POS Measures (Host Table: 'dw_menara fact_pos_sales')
+-- ----------------------------------------------------------------------------
+
+POS Gross Sales =
+SUM('dw_menara fact_pos_sales'[total_amount])
+
+POS Net Sales =
+SUM('dw_menara fact_pos_sales'[net_amount])
+
+POS Orders =
+DISTINCTCOUNT('dw_menara fact_pos_sales'[order_id])
+
+POS Avg Order Value =
+DIVIDE([POS Gross Sales], [POS Orders], 0)
+
+
+-- ----------------------------------------------------------------------------
+-- 2. Room Reservation Measures (Host Table: 'dw_menara fact_room_bookings')
+-- ----------------------------------------------------------------------------
+
+Realized Room Revenue =
+CALCULATE(
+    SUM('dw_menara fact_room_bookings'[total_room_revenue]),
+    'dw_menara dim_booking_profile'[booking_status] = "Confirmed"
+)
+
+Room Cancellation Rate % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('dw_menara fact_room_bookings'),
+        'dw_menara dim_booking_profile'[booking_status] = "Canceled"
+    ),
+    COUNTROWS('dw_menara fact_room_bookings'),
+    0
+)
+
+
+-- ----------------------------------------------------------------------------
+-- 3. Banquet Venue Measures (Host Table: 'dw_menara fact_venue_bookings')
+-- ----------------------------------------------------------------------------
+
+Confirmed Venue Events =
+CALCULATE(
+    COUNTROWS('dw_menara fact_venue_bookings'),
+    'dw_menara fact_venue_bookings'[is_canceled] = 0
+)
+
+Venue Cancellation Rate % =
+DIVIDE(
+    SUM('dw_menara fact_venue_bookings'[is_canceled]),
+    COUNTROWS('dw_menara fact_venue_bookings'),
+    0
+)
